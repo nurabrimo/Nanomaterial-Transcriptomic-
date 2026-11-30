@@ -1,6 +1,6 @@
 import os, re, numpy as np, pandas as pd
 os.chdir(os.path.expandvars('$NANO_ROOT'))
-a=pd.read_csv('lit/extraction_A.csv',dtype=str); b=pd.read_csv('lit/extraction_B.csv',dtype=str); old=pd.read_csv('lit/direct_measurements.csv',dtype=str)
+a=pd.read_csv('data/extraction_A.csv',dtype=str); b=pd.read_csv('data/extraction_B.csv',dtype=str); old=pd.read_csv('data/direct_measurements.csv',dtype=str)
 a=a[~((a.pmid=='36198715')&(a.measure=='other'))]           # deformation rows duplicate the modulus rows
 num=lambda s: ','.join(re.findall(r'\d+\.?\d*',str(s))) if isinstance(s,str) else ''
 f1=lambda s: (re.findall(r'\d+\.?\d*',str(s)) or [''])[0]
@@ -18,4 +18,4 @@ print('matched per paper',m.k.str.split('|').str[0].value_counts().to_dict())
 print('\nDirections per paper (A | B) vs my abstract-only code')
 for p in sorted(a.pmid.unique()):
     o=old[old.pmid==p]; print(p,o.first_author.iloc[0].ljust(14),a[a.pmid==p].direction.value_counts().to_dict(),'|',b[b.pmid==p].direction.value_counts().to_dict(),'| abstract code:',o.direction.iloc[0])
-m.to_csv('results4/coder_matched.csv',index=False)
+os.makedirs('results4',exist_ok=True); m.to_csv('results4/coder_matched.csv',index=False)

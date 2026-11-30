@@ -1,1 +1,0 @@
-{"threshold": 0.6, "rule": "smallest threshold with tuning RMSE <= 0.20", "met": true, "tune": ["GSE117056", "GSE161017", "GSE213112", "GSE264575", "GSE37885", "GSE37891", "GSE46568", "GSE59498"], "test": ["GSE127773", "GSE197944", "GSE220756", "GSE35192", "GSE37887", "GSE39330", "GSE56324", "GSE60801"]}

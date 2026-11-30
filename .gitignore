@@ -1,9 +1,6 @@
 .DS_Store
 __pycache__/
 *.pyc
-figures4/*
-!figures4/.gitkeep
-figures_si/*
-!figures_si/.gitkeep
-acs/*
-!acs/.gitkeep
+results*/
+figures*/
+acs/

@@ -1,6 +1,6 @@
 src=open(__import__('os').path.expandvars('$NANO_ROOT/code/figs_v4.py')).read().split("# ---------------- Figure 1")[0]; exec(src)
 def icon(*a,**k): pass   # author's rule: no icons on data plots, only in the Figure 1 schematic
-A=pd.read_csv('lit/extraction_A.csv',dtype=str); A=A[~((A.pmid=='36198715')&(A.measure=='other'))&~A.measure.eq('other')|(A.pmid=='31474879')]
+A=pd.read_csv('data/extraction_A.csv',dtype=str); A=A[~((A.pmid=='36198715')&(A.measure=='other'))&~A.measure.eq('other')|(A.pmid=='31474879')]
 nm={'24948901':'Ogneva 2014','25671166':'Pietuch 2015','26346562':'Subbiah 2015','30797235':'Pastrana 2019','30971727':'Rasel 2019','31474879':'Oliveira 2019','34376720':'Ghorbani 2021','36198715':'Meesaragandla 2022','43093728':'Mun 2026'}
 ic={'24948901':'fibro','25671166':'epi','26346562':'fibro','30797235':'fibro','31474879':'epi','34376720':'epi','36198715':'mono','43093728':'epi'}
 Q=A.groupby(['pmid','direction']).size().unstack(fill_value=0).reindex(columns=['softer','no_change','stiffer'],fill_value=0).reindex(list(nm)); F_=Q.div(Q.sum(1),axis=0)

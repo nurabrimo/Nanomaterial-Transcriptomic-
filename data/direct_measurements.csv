@@ -1,0 +1,19 @@
+pmid,first_author,year,material,cell,lineage_group,method,direction,note
+24140445,Pi,2013,Se nanoparticles,MCF-7,barrier,AFM,softer,adhesion force and Young's modulus decreased
+25360614,Ghoneum,2014,nanodiamond/nanoplatinum,4T1,barrier,AFM,softer,dose dependent at 2 h
+24948901,Ogneva,2014,silica and silica-boron,mesenchymal stem cells,non-barrier,AFM,stiffer,higher after 1 h than 24 h
+24745247,Dulinska-Molak,2014,single-walled carbon nanotubes,chondrocytes,non-barrier,AFM,stiffer,significant after more than 3 h
+26562364,Liu,2015,Ag 20 and 110 nm,rat alveolar macrophages (in vivo exposure),non-barrier,AFM,mixed,stiffer with accumulation; softer with cytoskeletal damage
+26346562,Subbiah,2015,Ag,A549; NIH3T3; HS-5,barrier and non-barrier,AFM,stiffer,stiffness and roughness increased
+25671166,Pietuch,2015,CTAB-coated Au nanorods,MDCK II,barrier,AFM,stiffer,concentration dependent; PEG-coated rods no change
+28586727,Preedy,2017,Co and Ti nanoparticles,mesenchymal stem cells,non-barrier,AFM,softer,up to 3 d; concentration dependent
+31474879,Oliveira,2019,Fe2O3 and TiO2,human alveolar epithelial cells,barrier,AFM,softer,about 28% and 25% lower modulus; traction forces reduced
+30971727,Rasel,2019,boron nitride and hydroxyapatite,not stated in abstract,unknown,AFM,stiffer,concentration dependent
+30797235,Pastrana,2019,graphene flakes and MWCNT,fibroblasts,non-barrier,AFM,softer,about 20% and 10% lower modulus at 24 h
+34698747,Guo,2021,polydopamine-coated CeO2,not stated in abstract,unknown,AFM,stiffer,
+34376720,Ghorbani,2021,graphene oxide nanosheets,MCF-7; MDA-MB-231,barrier,AFM,softer,migration also reduced
+36198715,Meesaragandla,2022,citrate- and dextran-coated Au,HL60,non-barrier,RT-DC,stiffer,at short incubation times
+36905752,Grala,2023,Au stabilised with PAMAM dendrimers,HUVEC,barrier,AFM,mixed,softer at low and stiffer at high concentration
+36725229,Guo,2023,PLGA and mesoporous silica,bEnd.3,barrier,AFM,softer,F-actin disrupted
+43093728,Mun,2026,thiolated organosilica,A549; pulmonary fibroblasts,barrier,AFM,softer,A549 softened; fibroblasts unchanged
+43037229,Xu,2026,SiO2,HepG2,barrier,AFM,stiffer,nuclear modulus slightly increased

@@ -2,7 +2,7 @@ src=open(__import__('os').path.expandvars('$NANO_ROOT/code/figs_v4.py')).read().
 def icon(*a,**k): pass
 from scipy.cluster.hierarchy import linkage, leaves_list
 from matplotlib.colors import ListedColormap
-z=np.load('results4/ml_targets.npz'); X,YA,YB,ser,feat,prog=z['X'],z['YA'],z['YB'],z['series'],list(z['feat']),list(z['prog'])
+z=np.load('data/ml_targets.npz'); X,YA,YB,ser,feat,prog=z['X'],z['YA'],z['YB'],z['series'],list(z['feat']),list(z['prog'])
 def rk(M): M=pd.DataFrame(M); M=M.fillna(M.median()); R=M.rank(axis=1).values; R=R-R.mean(1,keepdims=True); return R/np.linalg.norm(R,axis=1,keepdims=True)
 nr=YA.shape[1]; S=np.mean([rk(YA[:,r])@rk(YA[:,r]).T for r in range(nr)],0); Dj=np.mean([(rk(YA[:,r])@rk(YB[:,r]).T+rk(YB[:,r])@rk(YA[:,r]).T)/2 for r in range(nr)],0)
 pick=lambda pre:np.array([next((f[len(pre):] for j,f in enumerate(feat) if f.startswith(pre) and X[i,j]>0),'other') for i in range(len(X))]); lin,mat=pick('lineage_'),pick('mat_class_')

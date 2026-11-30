@@ -1,6 +1,0 @@
-analysis,n,within_r,between_r,within_minus_between,PC1,eff_dim,immune_mech_r
-"(a) real exposure, block controls",102,0.45,0.01,0.44,0.36,4.92,-0.18
-"(b) real, shared genes removed",102,0.23,0.02,0.22,0.25,7.43,-0.1
-(c) pseudo control-vs-control (NO exposure),33,0.68,0.52,0.16,0.62,2.47,0.62
-(d) null random size-matched sets (mean),200,,,0.0,,,0.14
-(a) subsampled to n=33 (500x mean),33,,,0.41,,4.34,-0.12

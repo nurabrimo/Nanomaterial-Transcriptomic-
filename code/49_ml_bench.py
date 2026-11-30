@@ -3,10 +3,10 @@ Design 2x2: split (random | series held out) x controls (train/test share contro
 import os, json, numpy as np, pandas as pd, warnings, sys
 os.environ['PYTHONWARNINGS']='ignore'; warnings.filterwarnings('ignore')
 W=os.path.expandvars('$NANO_ROOT'); os.chdir(W)
-if not os.path.exists('results4/ml_targets.npz'):
+if not os.path.exists('data/ml_targets.npz'):
     src=open('code/45_control_leakage.py').read().split("def run(split,r,same)")[0]; exec(src)
-    np.savez('results4/ml_targets.npz',X=Xv,YA=YA,YB=YB,series=np.array(series,dtype=str),feat=np.array(F.columns,dtype=str),prog=np.array(PROG,dtype=str))
-z=np.load('results4/ml_targets.npz'); X,YA,YB,series,feat,prog=z['X'],z['YA'],z['YB'],z['series'],z['feat'],z['prog']
+    np.savez('data/ml_targets.npz',X=Xv,YA=YA,YB=YB,series=np.array(series,dtype=str),feat=np.array(F.columns,dtype=str),prog=np.array(PROG,dtype=str))
+os.makedirs('results4',exist_ok=True); z=np.load('data/ml_targets.npz'); X,YA,YB,series,feat,prog=z['X'],z['YA'],z['YB'],z['series'],z['feat'],z['prog']
 from joblib import Parallel, delayed
 from sklearn.model_selection import StratifiedKFold, GroupKFold, GridSearchCV
 from sklearn.pipeline import make_pipeline
@@ -18,7 +18,7 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier, AdaBoostClassifier
 from sklearn.neural_network import MLPClassifier
 from sklearn.metrics import roc_auc_score, balanced_accuracy_score, matthews_corrcoef, average_precision_score
-ST=pd.read_csv('results2/table_program_tests.csv').set_index('program'); T=[i for i,p in enumerate(prog) if p in ST.index and ST.loc[p,'q']<.05]
+ST=pd.read_csv('data/ml_programs.csv').set_index('program'); T=[i for i,p in enumerate(prog) if p in ST.index and ST.loc[p,'q']<.05]
 MOD={'Naive Bayes':(GaussianNB(),{'gaussiannb__var_smoothing':[1e-9,1e-3,1e-1]}),'Nearest neighbours':(KNeighborsClassifier(),{'kneighborsclassifier__n_neighbors':[3,7,15]}),'SVM':(SVC(),{'svc__C':[.3,3],'svc__gamma':['scale',.01]}),
  'Decision tree':(DecisionTreeClassifier(random_state=0),{'decisiontreeclassifier__max_depth':[3,6]}),'Random forest':(RandomForestClassifier(150,random_state=0),{'randomforestclassifier__min_samples_leaf':[1,4]}),
  'Gradient boosting':(HistGradientBoostingClassifier(max_iter=60,random_state=0),{'histgradientboostingclassifier__max_depth':[2,4]}),'AdaBoost':(AdaBoostClassifier(random_state=0),{'adaboostclassifier__n_estimators':[30,80]}),
